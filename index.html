@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+   <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+   
+   
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <div class="navbar-brand d-flex gap-2">
+              <div class="rounded-3 mx-1 p-1 naveIcon d-flex justify-content-center align-items-center">
+                  <i class="fa-solid fa-address-book  text-white fs-3"></i> 
+              </div>
+              <div>
+                <p class="m-0 fw-semibold">Contact<span class="hub">Hub</span></p>
+                <p class="m-0 fs-6 text-secondary">Smart Contact Manager</p>
+              </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarText">
+                <div class="navbar-text d-flex gap-3">
+                    <div class="btnopen">
+<!-- Button trigger modal -->
+<button type="button" class="btn openbtn" data-bs-toggle="modal" data-bs-target="#staticBackdrop" >
+   <i class="fa-solid fa-plus"></i> Add Contact
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">Add New Contact</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex flex-column gap-2">
+            <div class="contact d-flex justify-content-center align-items-center">
+                <i class="fa-solid fa-user text-white fs-3"></i>
+            </div> 
+            <div class="m-auto">
+                <button id="choosePhotoBtn" class=" border-0 p-1 m-auto rounded-3">
+    <i class="fa-solid fa-camera text-secondary"></i> Change Photo
+</button>
+<input type="file" id="photoInput" accept="image/*" style="display: none;">
+            </div>
+          
+        </div>
+        <form class="p-3">
+            <label for="name" class="mb-1">Full Name<sup class="text-danger">*</sup></label>
+            <input type="text" id="name" name="name" placeholder="Enter Full Name" class="w-100 rounded-3 p-1 border-1 mb-3 inp" required>
+            <label for="Phone" class="mb-1">Phone Number<sup class="text-danger">*</sup></label>
+            <input type="text" id="Phone" name="Phone" placeholder="Enter Phone" class="w-100 rounded-3 p-1 border-1 mb-3 inp" min="11" max="11" required>
+                        <label for="email" class="mb-1">Email Address<sup class="text-danger">*</sup></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" class="w-100 rounded-3 p-1 border-1 mb-3 inp" required>
+                        <label for="Address" class="mb-1">Address</label>
+            <input type="text" id="Address" name="Address" placeholder="Address" class="w-100 rounded-3 p-1 border-1 mb-3 inp"> 
+            <label for="Group">Group</label>
+            <select name="Group" id="Group" class="w-100 p-1 border-1 rounded-3">
+            <option value="select" aria-readonly="true">select a group</option>
+            <option value="family">family</option>
+            <option value="friends">friends</option>
+            <option value="school">school</option>
+            <option value="work">Work</option>
+            <option value="other">Other</option>
+            </select> 
+            <label for="notes">Notes</label>
+            <textarea name="notes" id="notes" placeholder="notes"></textarea> 
+
+            <div class="d-flex gap-3">
+                <div class="d-flex gap-2 d-flex justify-content-center align-items-center">
+                    <input type="checkbox" value="Favorite" class="type">
+                    <i class="fa-solid fa-star text-warning"></i>Favorite
+                </div>
+                <div class="d-flex gap-2 justify-content-center align-items-center">
+                    <input type="checkbox" value="Emergency" class="type">
+                    <i class="fa-solid fa-heart-pulse"></i>Emergency
+                </div>
+            </div>
+            
+        </form>
+       <ul>
+      
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn save" onclick="addproduct()">Save Contact</button>
+    </div>
+    </div>
+</div>
+</div>
+</div>
+                </div> 
+                 <li class="naveli">
+                <i class="fa-solid fa-bell text-secondary"></i>
+                </li>
+                <li class="naveli mx-1">
+                <i class="fa-solid fa-gear text-secondary"></i>
+                </li>
+                <li class="imgeli mx-2">
+                    <img src="/img/avatar-4.jpg" alt="avatar">
+
+                </li>
+               
+       </ul>
+            </div>
+        </div>
+    </nav> 
+    <section class="d-flex gap-2 p-3 mt-2 mx-2 justify-content-center align-items-center">
+        <div class="d-flex gap-2 sec1Dive mx-2">
+            <div class="bg-primary p-1 rounded-2 d-flex justify-content-center align-items-center h-75 mx-2">
+                <i class="fa-solid fa-users text-white fs-4"></i>
+            </div>
+            <div class="">
+                <h3 class="mb-1 text-secondary fs-6" >Total</h3>
+                <p class="fs-3 fw-semibold mt-0" id="total">0</p>
+            </div>
+        </div>
+        <div class="d-flex gap-2 sec1Dive mx-2" >
+            <div class="bg-warning p-1 rounded-2 d-flex justify-content-center align-items-center h-75 mx-2">
+                <i class="fa-solid fa-star text-white fs-4"></i>
+            </div>
+            <div class="">
+                <h3 class="mb-1 text-secondary fs-6">Favorites</h3>
+                <p class="fs-3 fw-semibold mt-0" id="fav">0</p>
+            </div>
+        </div>
+        <div class="d-flex gap-2 sec1Dive mx-2" >
+            <div class="bg-danger p-1 rounded-2 d-flex justify-content-center align-items-center h-75 mx-2">
+                <i class="fa-solid fa-heart-pulse text-white fs-4"></i> 
+            </div>
+            <div class="">
+                <h3 class="mb-1 text-secondary fs-6">Emergency</h3>
+                <p class="fs-3 fw-semibold mt-0" id="mg">0</p>
+            </div>
+        </div>
+
+    </section> 
+    <section class="row  px-5 py-3 align-items-start">
+        <div class="col-8 px-2">
+            <div class="m-4">
+                <h2>All Contacts</h2>
+                <p class="fs-6 text-secondary">Manage and organize your 0 contacts</p>
+            </div>
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass text-secondary"></i><input type="text" name="search" id="search" placeholder="search" class="border-0">
+            </div> 
+            <div class="mt-3 ">
+                <div class="d-flex flex-column gap-2 p-1" id="contCont">
+                    <div class="row gap-3  mb-3" id="controw">
+                        <div class="contaccont col-5 me-5 contcol">
+                            <div class="d-flex gap-1">
+                                <div class="contactdiv d-flex justify-content-center align-items-center">
+                                <p class="text-white fs-3 mt-3">K</p>
+                            </div>
+                           <div class="d-flex flex-column ">
+                             <p class="mb-1">klnksd</p>
+                            <div class="d-flex gap-2 text-center">
+                                <div class="bg-primary contatno rounded-3 d-flex justify-content-center align-items-center p-2">
+                                    <i class="fa-solid fa-phone text-white "></i>
+                                </div>
+                                <p class="text-secondary ms-0">01271615433</p>
+                                
+                            </div>
+                           </div>
+
+                            </div>
+                            <div>
+                            <div class="d-flex gap-2 text-center">
+                                <div class="contatno rounded-3 d-flex justify-content-center align-items-center p-2">
+                                    <i class="fa-solid fa-envelope" style="color: #5A37F8;"></i>
+                                </div>
+                                <p class="text-secondary ms-0">cncds@gmail.com</p>
+                            </div>
+                            <div class="d-flex gap-2 text-center">
+                                <div class="bg-success-subtle contatno rounded-3 d-flex justify-content-center align-items-center p-2">
+                                    <i class="fa-solid fa-location-dot text-success"></i>
+                                </div>
+                                <p class="text-secondary ms-0">sndslv</p>
+                            </div>
+                            <div class="d-flex gap-2 text-center">
+                                <div class="bg-primary-subtle contactgroup rounded-3 d-flex justify-content-center align-items-center p-2">
+                                    <p class="text-primary mt-3">family</p>
+                                </div>
+                            </div>
+                            </div>
+                            <div class="d-flex contfot justify-content-between mt-2 w-100">
+                                <div class="d-flex gap-1 p-2">
+                                <div class="bg-success-subtle contatno rounded-3 d-flex justify-content-center align-items-center p-3">
+                                    <i class="fa-solid fa-phone text-success fs-5"></i>
+                                </div>
+                                <div class="bg-main contatno rounded-3 d-flex justify-content-center align-items-center p-3">
+                                    <i class="fa-solid fa-envelope fs-5"></i>
+                                </div>
+                                </div>
+                                <div class=" d-flex gap-2">
+                                    <dutton class="rounded-3   p-2 d-flex  justify-content-center align-items-center mt-2 " >
+                                        <i class="fa-solid fa-star text-warning"></i>
+                                    </dutton>
+                                    <dutton class="rounded-3   p-2 d-flex  justify-content-center align-items-center mt-2">
+                                        <i class="fa-solid fa-heart text-danger"></i>
+                                    </dutton>
+                                    <button class="bg-main rounded-3 border-0 mt-2">
+                                        <i class="fa-solid fa-pen text-white"></i>
+                                    </button>
+                                    <button class="bg-danger-subtle rounded-3 border-0 mt-2" id="deletebtn" ">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contaccont col-5 contcol">
+                            <div class="d-flex gap-1">
+                                <div class="contactdiv d-flex justify-content-center align-items-center">
+                                <p class="text-white fs-3 mt-3">K</p>
+                            </div>
+                           <div class="d-flex flex-column ">
+                             <p class="mb-1">klnksd</p>
+                            <div class="d-flex gap-2 text-center">
+                                <div class="bg-primary contatno rounded-3 d-flex justify-content-center align-items-center p-2">
+                                    <i class="fa-solid fa-phone text-white "></i>
+                                </div>
+                                <p class="text-secondary ms-0">01271615433</p>
+                                
+                            </div>
+                           </div>
+
+                            </div>
+                            <div>
+                            <div class="d-flex gap-2 text-center">
+                                <div class="contatno rounded-3 d-flex justify-content-center align-items-center p-2">
+                                    <i class="fa-solid fa-envelope" style="color: #5A37F8;"></i>
+                                </div>
+                                <p class="text-secondary ms-0">cncds@gmail.com</p>
+                            </div>
+                            <div class="d-flex gap-2 text-center">
+                                <div class="bg-success-subtle contatno rounded-3 d-flex justify-content-center align-items-center p-2">
+                                    <i class="fa-solid fa-location-dot text-success"></i>
+                                </div>
+                                <p class="text-secondary ms-0">sndslv</p>
+                            </div>
+                            <div class="d-flex gap-2 text-center">
+                                <div class="bg-primary-subtle contactgroup rounded-3 d-flex justify-content-center align-items-center p-2">
+                                    <p class="text-primary mt-3">family</p>
+                                </div>
+                            </div>
+                            </div>
+                            <div class="d-flex contfot justify-content-between mt-2 w-100">
+                                <div class="d-flex gap-1 p-2">
+                                <div class="bg-success-subtle contatno rounded-3 d-flex justify-content-center align-items-center p-3">
+                                    <i class="fa-solid fa-phone text-success fs-5"></i>
+                                </div>
+                                <div class="bg-main contatno rounded-3 d-flex justify-content-center align-items-center p-3">
+                                    <i class="fa-solid fa-envelope fs-5"></i>
+                                </div>
+                                </div>
+                                <div class=" d-flex gap-2">
+                                    <dutton class="rounded-3   p-2 d-flex  justify-content-center align-items-center mt-2 " >
+                                        <i class="fa-solid fa-star text-warning"></i>
+                                    </dutton>
+                                    <dutton class="rounded-3   p-2 d-flex  justify-content-center align-items-center mt-2">
+                                        <i class="fa-solid fa-heart text-danger"></i>
+                                    </dutton>
+                                    <button class="bg-main rounded-3 border-0 mt-2">
+                                        <i class="fa-solid fa-pen text-white"></i>
+                                    </button>
+                                    <button class="bg-danger-subtle rounded-3 border-0 mt-2">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-4 d-flex flex-column gap-4 secdiv">
+            <div class="contaccont d-flex flex-column p-0 overflow-hidden " >
+                <div class="favehead  d-flex gap-2">
+                    <div class="d-flex gap-1">
+                        <div class="faveSD rounded-2 p-1 bg-warning d-flex justify-content-center align-items-center">
+                            <i class="fa-solid fa-star text-white fs-3"></i>
+                        </div>
+                        <div>
+                            <h4 class="fs-4 mb-0">Favorites</h4>
+                            <p class="text-secondary mt-0 fs-6">Quick access to starred contacts</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="favebudy p-3" id="favoretscontent">
+                    <div class="favediv align-items-center">
+                        <div class="d-flex gap-2">
+                            <div class="rounded-2 favecont bg-main text-center mt-2">
+                                <p class="text-white">K</p>
+                            </div>
+                            <div class=" d-flex justify-content-between">
+                               <div>
+                                 <p class="fs-6 fw-semibold m-0">klnksd</p>
+                                <p class="fs-6 text-secondary m-0">01271615433</p>
+                               </div>
+                               <div>
+                                <div class="bg-success-subtle rounded-2 p-2 phone">
+                                    <i class="fa-solid fa-phone text-success fs-4"></i>
+                                </div>
+                               </div>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+
+                </div>
+            </div>
+             <div class="contaccont d-flex flex-column p-0 overflow-hidden ">
+                <div class="emhead  d-flex gap-2">
+                    <div class="d-flex gap-1">
+                        <div class="faveSD rounded-2 p-1 bg-danger-subtle d-flex justify-content-center align-items-center">
+                            <i class="fa-solid fa-heart-pulse text-danger fs-3"></i>
+                        </div>
+                        <div>
+                            <h4 class="fs-4 mb-0">Emergency</h4>
+                            <p class="text-secondary mt-0 fs-6">Important contacts for urgent calls</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="favebudy p-3" id="emergn">
+                    <div class="emdiv align-items-center">
+                        <div class="d-flex gap-2">
+                            <div class="rounded-2 favecont bg-danger text-center mt-2">
+                                <p class="text-white">k</p>
+                            </div>
+                            <div class=" d-flex justify-content-between">
+                               <div>
+                                 <p class="fs-6 fw-semibold m-0">klnksd</p>
+                                <p class="fs-6 text-secondary m-0">01271615433</p>
+                               </div>
+                               <div>
+                                <div class="bg-danger-subtle rounded-2 p-2 phone">
+                                    <i class="fa-solid fa-phone text-danger fs-4"></i>
+                                </div>
+                               </div>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section> 
+    <script src="index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
